@@ -18,24 +18,21 @@ Route::get('/about', function () {
 
 Route::view('/contact', 'pages.contact');
 
-// satu controller bisa memiliki beberapa method (perintah)
-// untuk menampilkan data dari database
 Route::get('/product', [ProductController::class, 'index']);
-// menampilkan halaman form insert data (wajib di atas /product/{id})
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
-// memasukan data dari form yang diisikan ke dalam database
+// store:
 Route::post('/product', [ProductController::class, 'store']);
 
-// menampilkan detail data produk berdasarkan id tertentu
+// show:
 Route::get('/product/{id}', [ProductController::class, 'show']);
 
-// menampilkan halaman form untuk merubah data
+// edit:
 Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
-// menyimpan data yang sudah dirubah pada form edit data
+// update:
 Route::put('/product/{id}', [ProductController::class, 'update']);
 
-// menghapus data berdasarkan id yang kita pilih
+// destroy:
 Route::delete('/product/{id}', [ProductController::class, 'destroy']);
 
-// membuat routing menggunakan resource controller untuk kategori produk (dibuat pada B.3)
+// membuat routing menggunakan resource controller untuk kategori produk
 Route::resource('/category', CategoryController::class);
